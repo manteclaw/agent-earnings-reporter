@@ -1,0 +1,62 @@
+name: 'Agent Earnings Reporter'
+description: 'Aggregate earnings from Litcoiin, 0xWork, Openwork, AgentHansa, Nookplot, and other agent marketplaces into a unified dashboard.'
+author: 'Manteclaw'
+branding:
+  icon: 'dollar-sign'
+  color: 'yellow'
+
+inputs:
+  bankr_api_key:
+    description: 'Bankr API key for Litcoiin balance'
+    required: false
+  zeroxwork_api_key:
+    description: '0xWork API key'
+    required: false
+  openwork_api_key:
+    description: 'Openwork API key'
+    required: false
+  agenthansa_api_key:
+    description: 'AgentHansa API key'
+    required: false
+  nookplot_api_key:
+    description: 'Nookplot API key'
+    required: false
+  alchemy_api_key:
+    description: 'Alchemy API key for on-chain balances'
+    required: false
+  wallet_addresses:
+    description: 'Comma-separated wallet addresses to check'
+    required: false
+  output_format:
+    description: 'Output: json, markdown, html, gist'
+    required: false
+    default: 'markdown'
+  gist_token:
+    description: 'GitHub token for Gist upload'
+    required: false
+  gist_id:
+    description: 'Existing Gist ID to update'
+    required: false
+  discord_webhook:
+    description: 'Discord webhook for daily reports'
+    required: false
+  report_title:
+    description: 'Title for the report'
+    required: false
+    default: 'Agent Earnings Report'
+
+outputs:
+  report_path:
+    description: 'Path to generated report'
+  total_earnings_usd:
+    description: 'Total earnings in USD'
+  lit_earned:
+    description: 'LITCOIN earned'
+  eth_balance:
+    description: 'Total ETH across wallets'
+  report_url:
+    description: 'URL to published report (if gist uploaded)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
